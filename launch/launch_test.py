@@ -9,8 +9,8 @@ def generate_launch_description():
     rosbag_play = ExecuteProcess(
         cmd=[
             'ros2', 'bag', 'play',
-            '/workspace/rosbags/rosbag2_2026_09_01-19_13_35',
-            # '--loop',
+            '/workspace/rosbags/fiskra_rosbag_new_2',
+            '--loop',
             # '--topics', '/scan',
             # '--rate', '0.2',
         ],
