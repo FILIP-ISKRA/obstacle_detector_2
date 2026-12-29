@@ -1,7 +1,11 @@
 from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 
 def generate_launch_description():
+    use_sim_time = ParameterValue(LaunchConfiguration('use_sim_time'), value_type=bool)
     obstacle_extractor = Node(
         package='obstacle_detector',
         executable='obstacle_extractor_node',
@@ -23,7 +27,7 @@ def generate_launch_description():
             'max_circle_radius': 0.4,
             'radius_enlargement': 0.1,
             'frame_id': 'odom',
-            'use_sim_time': True,
+            'use_sim_time': use_sim_time,
         }],
         remappings=[
             ('scan', '/scan'),
@@ -47,7 +51,7 @@ def generate_launch_description():
             'process_rate_variance': 0.2,
             'measurement_variance': 0.05,
             'frame_id': 'odom',
-            'use_sim_time': True,
+            'use_sim_time': use_sim_time,
         }],
         remappings=[
             ('raw_obstacles', '/raw_obstacles'),
@@ -57,6 +61,7 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+        DeclareLaunchArgument('use_sim_time', default_value='true'),
         obstacle_extractor,
         obstacle_tracker,
     ])
